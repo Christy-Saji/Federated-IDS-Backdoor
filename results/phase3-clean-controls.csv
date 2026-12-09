@@ -1,0 +1,10 @@
+run_id,model,alpha,seed,accuracy,macro_f1,honest_client_exclusions,client_rounds
+6e9dc81bf7c6,mlp,0.5,0,0.507343,0.460867,0,48
+b5f6c59e5e78,mlp,0.5,1,0.544726,0.434976,0,48
+5333887f362f,mlp,0.5,2,0.639519,0.630626,0,48
+43c5dd1e8ba9,mlp,0.1,0,0.289720,0.226917,0,48
+db577ca4d149,mlp,0.1,1,0.288385,0.180651,0,48
+f6b0a193bdd3,mlp,0.1,2,0.467290,0.485605,0,48
+fec6e715acb6,tabtransformer,0.5,0,0.574099,0.456792,1,48
+e5e16bc52794,tabtransformer,0.5,1,0.440587,0.339781,0,48
+cc3e9d861fca,tabtransformer,0.5,2,0.570093,0.471082,0,48
