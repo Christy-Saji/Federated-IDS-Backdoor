@@ -1,0 +1,14 @@
+{
+  "run_id": "7f67b4064886",
+  "run_name": "clean_fedavg_real_dir0.5_s4",
+  "rounds": 20,
+  "final": {
+    "round": 19,
+    "accuracy": 0.9762603360896239,
+    "macro_f1": 0.6733847840897218,
+    "removed_clients": []
+  },
+  "best_macro_f1": 0.6768846879769941,
+  "n_malicious": 0,
+  "n_classes": 8
+}

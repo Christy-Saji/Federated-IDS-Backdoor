@@ -49,6 +49,12 @@ Full tables, seeds and caveats: [docs/phase2-baselines.md](docs/phase2-baselines
 - [x] Audited archived Neural Cleanse scores using disjoint calibration and evaluation seeds.
 - [x] Ran a three-seed, attack-free FLTrust comparison under stronger data skew and
   with the TabTransformer, and surfaced honest-client exclusions in the dashboard.
+- [x] Completed matched five-seed clean controls for FedAvg and FLTrust. Clean
+  FLTrust excluded honest clients in 67 of 1,000 client-rounds.
+- [x] Audited recorded global models on unmodified test flows. On the two
+  held-out seeds, the calibrated operating point flagged neither poisoned model.
+- [x] Wrote the [Phase 3 evidence report](docs/phase3-report.md) and
+  [viva and demo notes](docs/phase3-viva.md).
 - [ ] Confirm the timeline and team assignments with the guide ([#3](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)).
 - [ ] Validate any new detector with its own held-out seeds and clean controls ([#8](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/8)).
 - [ ] Complete the defense-aware FLTrust robustness evaluation ([#5](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/5)).
