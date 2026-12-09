@@ -15,6 +15,8 @@ The benchmark used a NumPy MLP, 60,000 training rows, ten clients, four maliciou
 
 FLTrust lowered mean raw ASR by 18.2 percentage points in this benchmark. Macro-F1 was 0.031 lower than FedAvg, and FLTrust excluded honest clients in 5% of honest client-rounds. Attack-free FLTrust excluded honest clients in 6.7% of client-rounds across five seeds. Its clean macro-F1 was 0.039 lower than clean FedAvg. Robustness against a defense-aware adversary remains unmeasured. [Per-seed comparison](../results/phase3-fltrust-evidence.csv) · [Archived detection report](../results/baselines/detection_report.csv) · [Archived prevention report](../results/baselines/prevention_report.csv)
 
+The exact two-sided paired Wilcoxon test for the five raw ASR differences gave p = 0.0625. The exploratory 95% percentile interval from resampling seed pairs was −24.8 to −10.4 percentage points for FLTrust minus FedAvg. The test did not meet the 0.05 significance criterion. [Statistical and evidence review](../results/phase3-evidence-review.json)
+
 ## Neural Cleanse operating point
 
 The stored threshold of 13.5542 was calibrated on clean seeds 0–9. On the ten archived clean and poisoned model pairs from seeds 100–109, AUC was 0.850 and the poisoned model ranked higher in 9 of 10 pairs. At the stored threshold, the detector flagged 0 of 10 poisoned models and 0 of 10 clean models. Sample sizes are too small to estimate a reliable low false-alarm rate. [Calibration scores](../results/calibration/nc_null.csv) · [Evaluation scores](../results/baselines/nc_roc_inbounds_free.csv)
@@ -60,3 +62,5 @@ Stronger skew reduced the MLP's mean macro-F1 by 0.211 while the exclusion count
 Pignati evaluated domain-constrained backdoors against federated IoT intrusion detection on CIC-IDS2017 and UNSW-NB15 under several partition settings. The present study makes a narrower empirical contribution about trigger-dependent defense rankings, detector calibration, and honest-client outcomes. Its measurements are in feature space on the original CIC-IDS2017 release. Packet-level traffic modifications, other datasets, and defense-aware attacks remain outside the measured conditions. [Pignati thesis](https://hdl.handle.net/10589/234683)
 
 The submission presents the measured benchmark and defensive audits, including the negative results. The scope decision is whether to accept those results as the extension or require new evidence for the two open research questions. Guide approval, team assignments, and the deadline remain open. [Scope review](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)
+
+The [evidence review guide](phase3-evidence-review.md) records the scope decision and describes how to check independently supplied results without retraining or changing the archived baselines.

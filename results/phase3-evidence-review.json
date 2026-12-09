@@ -1,0 +1,33 @@
+{
+  "archived_static_comparison": {
+    "trigger": "inbounds_free",
+    "seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "fltrust_minus_fedavg_raw_asr": -0.18164893617021277,
+    "paired_bootstrap_95_percent_interval": [
+      -0.24780585106382982,
+      -0.10365691489361702
+    ],
+    "exact_two_sided_wilcoxon_p": 0.0625
+  },
+  "defense_aware_robustness": {
+    "status": "awaiting_independent_evidence",
+    "required_seeds": [
+      3,
+      4
+    ]
+  },
+  "client_detector": {
+    "status": "awaiting_independent_evidence",
+    "required_seeds": [
+      3,
+      4
+    ]
+  },
+  "guide_approval": "requires_guide_decision"
+}
