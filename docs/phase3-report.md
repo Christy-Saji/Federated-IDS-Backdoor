@@ -29,6 +29,20 @@ On seeds 3–4, the poisoned model scored higher than its clean counterpart in b
 
 We evaluated one additional round from each of the five clean FLTrust checkpoints. For each seed, we compared the miss rate of each submitted client model with the server's clean root-data reference on the same 3,008 labeled intrusion rows. The largest gap among 30 honest submissions from seeds 0–2 fixed the cutoff at 36.57 percentage points. At that cutoff, the audit flagged **0 of 20 honest client submissions** on seeds 3–4. This measures false alarms for the two held-out honest federations. The high cutoff and absence of poisoned client submissions leave client-level sensitivity unmeasured. [Honest-client audit results](../results/phase3-honest-client-audit.json) · [Audit code](../scripts/baselines/audit_honest_clients.py)
 
+## Held-out FLTrust client alerts
+
+We replayed archived FLTrust scores in an offline alert audit. We set a cutoff from 600 attack-free client-rounds on seeds 0–2 at a nominal 10% clean alert budget, then applied it unchanged to clean and attacked runs from seeds 3–4. The archive identifies which clients were designated malicious. The alert counts are computed from the saved scores, while the exclusions are the original aggregation decisions. [Per-seed alert audit](../results/phase3-client-alert-audit.json) · [Audit code](../scripts/baselines/audit_client_alerts.py)
+
+| Held-out condition | Malicious alerts | Honest alerts | Recorded malicious exclusions | Recorded honest exclusions | Mean round AUC | Final raw ASR | Final macro-F1 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Attack-free | — | 37 / 400 | — | 21 / 400 | — | — | 0.561 |
+| `inbounds_free` | 88 / 160 | 12 / 240 | 82 / 160 | 5 / 240 | 0.855 | 0.414 | 0.565 |
+| `oob_999` | 15 / 160 | 25 / 240 | 5 / 160 | 17 / 240 | 0.476 | 1.000 | 0.560 |
+
+On `inbounds_free`, the alert rule identified 55% of malicious client-rounds and alerted on 5% of honest client-rounds. In the attack-free runs, it alerted on 9.25% of honest client-rounds. Detection AUC fell to 0.476 on `oob_999`, even with the same cutoff and score orientation. ASR and macro-F1 describe the original trained models. The offline alerts did not change any model or aggregation decision.
+
+This audit validates FLTrust's existing client score on labeled archived submissions. The archive contains no poisoned per-client checkpoints for evaluating the new clean-reference detector and no defense-aware runs for measuring adaptive robustness. [Client detector issue](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/8) · [Robustness issue](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/5)
+
 ## Clean-training comparison
 
 The small clean-training study used three seeds per condition, six honest clients, eight rounds, 2,996 sampled training rows (including 300 reserved for FLTrust), and 749 test rows. All conditions used FLTrust. The shorter schedule and smaller data sample limit comparisons with the archived benchmark.
@@ -45,4 +59,4 @@ Stronger skew reduced the MLP's mean macro-F1 by 0.211 while the exclusion count
 
 Pignati evaluated domain-constrained backdoors against federated IoT intrusion detection on CIC-IDS2017 and UNSW-NB15 under several partition settings. The present study makes a narrower empirical contribution about trigger-dependent defense rankings, detector calibration, and honest-client outcomes. Its measurements are in feature space on the original CIC-IDS2017 release. Packet-level traffic modifications, other datasets, and defense-aware attacks remain outside the measured conditions. [Pignati thesis](https://hdl.handle.net/10589/234683)
 
-The submission presents the measured benchmark and defensive audits, including the negative results. Guide approval of this scope and the final deadline remain open. [Scope review](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)
+The submission presents the measured benchmark and defensive audits, including the negative results. The scope decision is whether to accept those results as the extension or require new evidence for the two open research questions. Guide approval, team assignments, and the deadline remain open. [Scope review](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)
