@@ -1,0 +1,124 @@
+{
+  "calibration_seeds": [
+    0,
+    1,
+    2
+  ],
+  "evaluation_seeds": [
+    3,
+    4
+  ],
+  "calibration_client_rounds": 600,
+  "target_clean_alert_rate": 0.1,
+  "score_cutoff": 0.9808160767745948,
+  "cohorts": {
+    "clean": [
+      {
+        "seed": 3,
+        "run_id": "ecbe307711fb",
+        "honest_client_rounds": 200,
+        "malicious_client_rounds": 0,
+        "recorded_exclusions": {
+          "malicious": 0,
+          "honest": 7
+        },
+        "shadow_alerts": {
+          "malicious": 0,
+          "honest": 16
+        },
+        "mean_round_auc": null,
+        "final_raw_asr": null,
+        "final_macro_f1": 0.560408093686204
+      },
+      {
+        "seed": 4,
+        "run_id": "09a0c7540ffd",
+        "honest_client_rounds": 200,
+        "malicious_client_rounds": 0,
+        "recorded_exclusions": {
+          "malicious": 0,
+          "honest": 14
+        },
+        "shadow_alerts": {
+          "malicious": 0,
+          "honest": 21
+        },
+        "mean_round_auc": null,
+        "final_raw_asr": null,
+        "final_macro_f1": 0.5612032153609707
+      }
+    ],
+    "inbounds_free": [
+      {
+        "seed": 3,
+        "run_id": "c94391bac076",
+        "honest_client_rounds": 120,
+        "malicious_client_rounds": 80,
+        "recorded_exclusions": {
+          "malicious": 60,
+          "honest": 2
+        },
+        "shadow_alerts": {
+          "malicious": 61,
+          "honest": 6
+        },
+        "mean_round_auc": 0.9437500000000002,
+        "final_raw_asr": 0.3058510638297872,
+        "final_macro_f1": 0.5736265490328453
+      },
+      {
+        "seed": 4,
+        "run_id": "09696cbfc371",
+        "honest_client_rounds": 120,
+        "malicious_client_rounds": 80,
+        "recorded_exclusions": {
+          "malicious": 22,
+          "honest": 3
+        },
+        "shadow_alerts": {
+          "malicious": 27,
+          "honest": 6
+        },
+        "mean_round_auc": 0.765625,
+        "final_raw_asr": 0.5226063829787234,
+        "final_macro_f1": 0.5558684554793456
+      }
+    ],
+    "oob_999": [
+      {
+        "seed": 3,
+        "run_id": "331234031a6c",
+        "honest_client_rounds": 120,
+        "malicious_client_rounds": 80,
+        "recorded_exclusions": {
+          "malicious": 2,
+          "honest": 14
+        },
+        "shadow_alerts": {
+          "malicious": 7,
+          "honest": 17
+        },
+        "mean_round_auc": 0.425,
+        "final_raw_asr": 1.0,
+        "final_macro_f1": 0.5599960265885283
+      },
+      {
+        "seed": 4,
+        "run_id": "2a5666d00f93",
+        "honest_client_rounds": 120,
+        "malicious_client_rounds": 80,
+        "recorded_exclusions": {
+          "malicious": 3,
+          "honest": 3
+        },
+        "shadow_alerts": {
+          "malicious": 8,
+          "honest": 8
+        },
+        "mean_round_auc": 0.5260416666666666,
+        "final_raw_asr": 1.0,
+        "final_macro_f1": 0.5603593089172444
+      }
+    ]
+  }
+}

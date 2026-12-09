@@ -55,6 +55,9 @@ Full tables, seeds and caveats: [docs/phase2-baselines.md](docs/phase2-baselines
   held-out seeds, the calibrated operating point flagged neither poisoned model.
 - [x] Measured the clean-reference score on held-out client submissions.
   It flagged 0 of 20 honest clients at the cutoff set on development seeds.
+- [x] Replayed FLTrust's existing client scores at a clean-calibrated cutoff on
+  held-out seeds. Alerts and recorded exclusions are reported separately for
+  both archived trigger conditions in the [Phase 3 report](docs/phase3-report.md).
 - [x] Prepared the [Phase 3 evidence report](docs/phase3-report.md),
   [viva deck](docs/phase3-viva.pptx), and [demo notes](docs/phase3-viva.md).
 - [ ] Confirm the timeline and team assignments with the guide ([#3](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)).

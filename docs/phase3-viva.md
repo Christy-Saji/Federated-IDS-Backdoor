@@ -10,6 +10,8 @@ Show the archived FLAME AUC of 0.227 on `oob_999` and FLTrust AUC of 0.863 on `i
 
 Show the paired FedAvg and FLTrust results for `inbounds_free`. Raw ASR fell from 55.3% to 37.2% across five seeds, while FLTrust excluded honest clients in 30 of 600 honest client-rounds. Explain that detection AUC measures ranking, ASR measures the backdoor outcome, and client exclusions measure the aggregation decision.
 
+For the held-out alert check, report 88 of 160 malicious client-rounds alerted on `inbounds_free` and 15 of 160 on `oob_999`. The attack-free control produced 37 alerts across 400 honest client-rounds. These alerts were computed offline, and the historical models and aggregation decisions stayed fixed.
+
 ## A high AUC can still produce zero alerts
 
 Show the Neural Cleanse archived AUC of 0.85 next to 0 of 10 poisoned models flagged at its calibrated threshold. Explain why the threshold was frozen before evaluating disjoint seeds. Report the clean denominator as well: 0 of 10 clean models were flagged.
