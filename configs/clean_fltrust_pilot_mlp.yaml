@@ -1,0 +1,25 @@
+# Small attack-free CIC-IDS2017 control for the Phase 3 comparison.
+run_name: clean_fltrust_pilot_mlp
+
+data:
+  dataset: processed
+  processed_dir: data/processed
+  subsample: 3000
+  n_clients: 6
+  min_size: 50
+  alpha: 0.5
+
+model:
+  arch: mlp
+  hidden: [64, 32]
+
+federated:
+  aggregator: fltrust
+  root_size: 300
+  rounds: 8
+  local_epochs: 1
+  lr: 0.01
+  batch_size: 64
+
+attack:
+  enabled: false

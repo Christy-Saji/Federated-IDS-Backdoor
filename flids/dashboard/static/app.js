@@ -494,8 +494,20 @@ async function showRun(runId) {
   $("#run-detail-title").textContent =
     `${d.summary.run_name || runId} — ${d.history.length} rounds`;
 
+  const attack = d.config.attack || {};
+  const nClients = (d.config.data || {}).n_clients;
+  const isCleanControl = attack.enabled === false && d.summary.n_malicious === 0;
+  const cleanNote = $("#run-clean-control");
+  cleanNote.hidden = !isCleanControl || !(nClients > 0) || !d.history.length;
+  if (!cleanNote.hidden) {
+    const exclusions = d.history.reduce((sum, r) => sum + (r.removed_clients || []).length, 0);
+    const total = nClients * d.history.length;
+    cleanNote.textContent = `Attack-free control · ${exclusions} honest-client exclusions `
+      + `across ${total} client-rounds (${fmt(100 * exclusions / total, 1)}%).`;
+  }
+
   const dasr = d.summary.dasr_by_round || null;
-  const end = ((d.config.attack || {}).attack_window || [])[1];
+  const end = isCleanControl ? undefined : (attack.attack_window || [])[1];
   lineChart($("#chart-run"), [
     { cls: "s-acc",  values: d.history.map((r) => r.accuracy) },
     { cls: "s-f1",   values: d.history.map((r) => r.macro_f1) },

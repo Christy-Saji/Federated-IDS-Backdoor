@@ -46,11 +46,13 @@ Full tables, seeds and caveats: [docs/phase2-baselines.md](docs/phase2-baselines
 - [x] Verified the archived `inbounds_free` results across five seeds. FLTrust
   reached mean AUC 0.863. Mean raw ASR was 0.553 with FedAvg and 0.372 with FLTrust.
 - [x] Ran the first matched attack-free FLTrust control on CIC-IDS2017.
-- [ ] Confirm the project timeline and review the closest prior work.
-- [ ] Evaluate the proposed detector with held-out seeds and matching clean controls.
-- [ ] Complete the FLTrust robustness evaluation and repeat the headline
-  comparisons at Dirichlet α = 0.1 and with the TabTransformer.
-- [ ] Update the paper, dashboard, demo, and viva materials with the final results.
+- [x] Audited archived Neural Cleanse scores using disjoint calibration and evaluation seeds.
+- [x] Ran a three-seed, attack-free FLTrust comparison under stronger data skew and
+  with the TabTransformer, and surfaced honest-client exclusions in the dashboard.
+- [ ] Confirm the timeline and team assignments with the guide ([#3](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)).
+- [ ] Validate any new detector with its own held-out seeds and clean controls ([#8](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/8)).
+- [ ] Complete the defense-aware FLTrust robustness evaluation ([#5](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/5)).
+- [ ] Incorporate the validated results into the final paper, report, and viva materials ([#7](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/7)).
 
 The attack-free FLTrust control used seed 0, 60,000 training rows, 10 honest
 clients, α = 0.5, and 20 rounds. FLTrust excluded honest clients in 6 of 200
@@ -64,6 +66,55 @@ committed. The [summary](results/188f94a8db23/summary.json) and
 ```bash
 python -m flids.runner --config configs/clean_fltrust_real.yaml
 ```
+
+### Detector calibration audit
+
+For the existing `inbounds_free` archive, the original Neural Cleanse threshold
+of 13.5542 was calibrated on clean seeds 0–9. Across the ten archived pairs from
+seeds 100–109, the AUC was 0.850 and the poisoned model ranked higher in 9 of
+10 pairs. The threshold flagged 0 of 10 poisoned models and 0 of 10 clean models.
+The ranking result therefore did not translate to detection at the deployed
+threshold. This audit evaluates the existing model-level detector. A new
+client-level detector would require a separate held-out evaluation.
+
+```bash
+python -m scripts.baselines.audit_nc_scores
+```
+
+### Attack-free FLTrust comparison
+
+Each case used seeds 0–2 on CIC-IDS2017, with 2,996 training rows including 300
+reserved for FLTrust, 749 test rows, six honest clients, and eight rounds.
+Accuracy and macro-F1 are means over the three seeds. Exclusions are pooled
+client-round counts.
+
+| Model | Dirichlet α | Accuracy | Macro-F1 | Honest-client exclusions |
+| --- | ---: | ---: | ---: | ---: |
+| MLP | 0.5 | 0.564 | 0.509 | 0 / 144 |
+| MLP | 0.1 | 0.348 | 0.298 | 0 / 144 |
+| TabTransformer | 0.5 | 0.528 | 0.423 | 1 / 144 |
+
+In this small pilot, stronger skew reduced MLP macro-F1 even though FLTrust
+excluded no clients. The MLP and TabTransformer results measure clean-training
+utility and honest-client exclusions in these configurations. The subsampled
+test mix and shorter training schedule differ from the Phase 2 benchmark.
+
+To reproduce the comparison, run the three `configs/clean_fltrust_pilot_*.yaml`
+configs through `flids.runner` with `--seed 0`, `--seed 1`, and `--seed 2`.
+The [run index](results/phase3-clean-controls.csv) links the evidence by run ID.
+In the dashboard, open **Recorded runs** and select a clean pilot run to show
+total honest-client exclusions and client-rounds. For a viva demo, use the two
+MLP settings to show the utility drop, then contrast Neural Cleanse's ranking
+AUC with the result at its calibrated threshold.
+
+### Prior work and scope
+
+[Pignati's Politecnico di Milano thesis](https://hdl.handle.net/10589/234683)
+already evaluates domain-constrained backdoors in federated IoT IDS using
+CIC-IDS2017 and UNSW-NB15 under multiple data partitions. Our supported claims
+concern trigger-dependent defense results, the archived detector's operating
+point, and the clean FLTrust comparisons above. A novelty claim about
+defense-aware robustness would require further evidence and literature review.
 
 ## What's in the box
 
