@@ -53,12 +53,14 @@ Full tables, seeds and caveats: [docs/phase2-baselines.md](docs/phase2-baselines
   FLTrust excluded honest clients in 67 of 1,000 client-rounds.
 - [x] Audited recorded global models on unmodified test flows. On the two
   held-out seeds, the calibrated operating point flagged neither poisoned model.
-- [x] Wrote the [Phase 3 evidence report](docs/phase3-report.md) and
-  [viva and demo notes](docs/phase3-viva.md).
+- [x] Measured the clean-reference score on held-out client submissions.
+  It flagged 0 of 20 honest clients at the cutoff set on development seeds.
+- [x] Prepared the [Phase 3 evidence report](docs/phase3-report.md),
+  [viva deck](docs/phase3-viva.pptx), and [demo notes](docs/phase3-viva.md).
 - [ ] Confirm the timeline and team assignments with the guide ([#3](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)).
 - [ ] Validate any new detector with its own held-out seeds and clean controls ([#8](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/8)).
 - [ ] Complete the defense-aware FLTrust robustness evaluation ([#5](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/5)).
-- [ ] Incorporate the validated results into the final paper, report, and viva materials ([#7](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/7)).
+- [x] Incorporated the measured results into the submission drafts and checked the dashboard demo ([#7](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/7)).
 
 The attack-free FLTrust control used seed 0, 60,000 training rows, 10 honest
 clients, α = 0.5, and 20 rounds. FLTrust excluded honest clients in 6 of 200

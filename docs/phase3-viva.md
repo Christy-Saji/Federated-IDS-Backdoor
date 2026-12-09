@@ -1,6 +1,6 @@
 # Federated IDS viva and demo notes
 
-Use this sequence with the existing project deck. Each section gives a slide title, the evidence to show, and a short speaking cue.
+Use these notes with the [Phase 3 viva deck](phase3-viva.pptx). Each section gives the evidence to show and a short speaking cue.
 
 ## Why trigger realism matters
 
@@ -15,6 +15,8 @@ Show the paired FedAvg and FLTrust results for `inbounds_free`. Raw ASR fell fro
 Show the Neural Cleanse archived AUC of 0.85 next to 0 of 10 poisoned models flagged at its calibrated threshold. Explain why the threshold was frozen before evaluating disjoint seeds. Report the clean denominator as well: 0 of 10 clean models were flagged.
 
 For the unmodified-flow audit, show 0 of 2 poisoned checkpoints flagged at the frozen threshold. Both poisoned global checkpoints ranked above their matched clean counterparts. The small sample and the use of final global checkpoints limit the claim.
+
+If asked about client-level validation, report that the clean-client audit flagged 0 of 20 honest submissions across two held-out seeds. The cutoff was 36.57 percentage points above the clean reference miss rate. The audit measured false alarms on honest submissions and left poisoned-client sensitivity open.
 
 ## Stronger skew lowered clean-model utility
 
