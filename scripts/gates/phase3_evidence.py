@@ -1,6 +1,7 @@
 """Summarize Phase 3 evidence from archived and independently supplied aggregate scores."""
 
 import argparse
+import csv
 import json
 from itertools import product
 from math import isclose
@@ -46,9 +47,14 @@ def indexed(rows, seeds, label):
 
 
 def supplied(path, columns):
-    rows = read_csv(path)
-    if any(set(row) != columns or any(value is None for value in row.values()) for row in rows):
-        raise ValueError(f"Unexpected evidence columns in {path.name}")
+    with path.open(encoding="utf-8-sig", newline="") as stream:
+        reader = csv.DictReader(stream, strict=True)
+        headings = reader.fieldnames or []
+        if len(headings) != len(columns) or set(headings) != columns:
+            raise ValueError(f"Expected each evidence column exactly once in {path.name}")
+        rows = list(reader)
+    if any(None in row or any(value is None for value in row.values()) for row in rows):
+        raise ValueError(f"Evidence row does not match the header in {path.name}")
     by_seed = indexed(rows, HELD_OUT, "held-out evidence")
     for row in by_seed.values():
         artifact_id = row["artifact_id"].strip()
