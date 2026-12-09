@@ -48,7 +48,7 @@ class FederatedServer:
 
         a = cfg.get("attack", {}) or {}
         self.attack_on = bool(a.get("enabled"))
-        malicious = set(a.get("malicious_clients", []) or [])
+        malicious = set(a.get("malicious_clients", []) or []) if self.attack_on else set()
         trig = a.get("trigger", {}) or {}
         if not isinstance(trig, dict):
             trig = {}

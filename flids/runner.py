@@ -58,6 +58,10 @@ def _deep_merge(base, override):
 
 def resolve_config(cfg: dict) -> dict:
     resolved = _deep_merge(DEFAULTS, cfg)
+    attack = resolved.get("attack")
+    if attack and not attack.get("enabled") and attack.get("malicious_clients"):
+        # Hash the effective clean config so older mislabeled runs cannot be reused.
+        resolved["attack"] = {**attack, "malicious_clients": []}
     resolved.setdefault("run_name", cfg.get("run_name", "run"))
     return resolved
 
@@ -142,7 +146,7 @@ def run(config_path: str, overwrite: bool = False, seed: int | None = None) -> s
         "rounds": len(history),
         "final": final,
         "best_macro_f1": max((h["macro_f1"] for h in history), default=None),
-        "n_malicious": len(cfg["attack"].get("malicious_clients", []) or []),
+        "n_malicious": int(server.malicious_mask.sum()),
         "n_classes": data.n_classes,
     }
     if cfg["attack"]["enabled"] and history and "asr" in history[-1]:

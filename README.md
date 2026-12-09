@@ -38,6 +38,33 @@ trigger types ("rungs"), so every number below names its rung.
 
 Full tables, seeds and caveats: [docs/phase2-baselines.md](docs/phase2-baselines.md) §0.
 
+## Phase 3 progress
+
+- [x] Fixed attack-free controls. Setting `attack.enabled: false` keeps every
+  client honest, even if the config still lists malicious client IDs.
+- [x] Added two regression checks. All 69 tests passed on the development machine.
+- [x] Verified the archived `inbounds_free` results across five seeds. FLTrust
+  reached mean AUC 0.863. Mean raw ASR was 0.553 with FedAvg and 0.372 with FLTrust.
+- [x] Ran the first matched attack-free FLTrust control on CIC-IDS2017.
+- [ ] Confirm the project timeline and review the closest prior work.
+- [ ] Evaluate the proposed detector with held-out seeds and matching clean controls.
+- [ ] Complete the FLTrust robustness evaluation and repeat the headline
+  comparisons at Dirichlet α = 0.1 and with the TabTransformer.
+- [ ] Update the paper, dashboard, demo, and viva materials with the final results.
+
+The attack-free FLTrust control used seed 0, 60,000 training rows, 10 honest
+clients, α = 0.5, and 20 rounds. FLTrust excluded honest clients in 6 of 200
+client-rounds (3%). Final accuracy was 96.38% and macro-F1 was 0.558. This is
+a single-seed measurement. The run used the locally installed Python and NumPy
+versions recorded in [env.json](results/188f94a8db23/env.json).
+The run's Git hash identifies the checkout before the Phase 3 edits were
+committed. The [summary](results/188f94a8db23/summary.json) and
+[round metrics](results/188f94a8db23/metrics.jsonl) record the results.
+
+```bash
+python -m flids.runner --config configs/clean_fltrust_real.yaml
+```
+
 ## What's in the box
 
 - **Data pipeline** — 14 raw CIC-IDS2017 labels mapped to 8 attack families,
