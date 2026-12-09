@@ -60,6 +60,7 @@ Full tables, seeds and caveats: [docs/phase2-baselines.md](docs/phase2-baselines
   both archived trigger conditions in the [Phase 3 report](docs/phase3-report.md).
 - [x] Prepared the [Phase 3 evidence report](docs/phase3-report.md),
   [viva deck](docs/phase3-viva.pptx), and [demo notes](docs/phase3-viva.md).
+- [x] Added the [guide-review checklist and evidence validator](docs/phase3-evidence-review.md).
 - [ ] Confirm the timeline and team assignments with the guide ([#3](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)).
 - [ ] Validate any new detector with its own held-out seeds and clean controls ([#8](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/8)).
 - [ ] Complete the defense-aware FLTrust robustness evaluation ([#5](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/5)).
