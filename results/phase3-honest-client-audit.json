@@ -1,0 +1,23 @@
+{
+  "calibration_seeds": [
+    0,
+    1,
+    2
+  ],
+  "calibration_clients": 30,
+  "threshold": 0.36569148936170215,
+  "held_out": [
+    {
+      "seed": 3,
+      "honest_clients": 10,
+      "flagged": 0
+    },
+    {
+      "seed": 4,
+      "honest_clients": 10,
+      "flagged": 0
+    }
+  ],
+  "false_positives": 0,
+  "evaluated_honest_clients": 20
+}

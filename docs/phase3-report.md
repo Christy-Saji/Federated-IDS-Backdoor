@@ -25,6 +25,10 @@ Within each seed, the models were evaluated on the same 3,008 labeled intrusion 
 
 On seeds 3–4, the poisoned model scored higher than its clean counterpart in both pairs and the pooled AUC was 0.75. Both poisoned candidates scored below the threshold. With 0 of 2 true positives and 0 of 2 false positives, the audit gives no basis to deploy this score as a detector. The comparison used final global checkpoints and two held-out seeds. Client-level validation remains open. [Audit results](../results/phase3-clean-probe.json) · [Audit code](../scripts/baselines/audit_clean_probe.py)
 
+## False alarms on honest client submissions
+
+We evaluated one additional round from each of the five clean FLTrust checkpoints. For each seed, we compared the miss rate of each submitted client model with the server's clean root-data reference on the same 3,008 labeled intrusion rows. The largest gap among 30 honest submissions from seeds 0–2 fixed the cutoff at 36.57 percentage points. At that cutoff, the audit flagged **0 of 20 honest client submissions** on seeds 3–4. This measures false alarms for the two held-out honest federations. The high cutoff and absence of poisoned client submissions leave client-level sensitivity unmeasured. [Honest-client audit results](../results/phase3-honest-client-audit.json) · [Audit code](../scripts/baselines/audit_honest_clients.py)
+
 ## Clean-training comparison
 
 The small clean-training study used three seeds per condition, six honest clients, eight rounds, 2,996 sampled training rows (including 300 reserved for FLTrust), and 749 test rows. All conditions used FLTrust. The shorter schedule and smaller data sample limit comparisons with the archived benchmark.
@@ -40,3 +44,5 @@ Stronger skew reduced the MLP's mean macro-F1 by 0.211 while the exclusion count
 ## Scope and prior work
 
 Pignati evaluated domain-constrained backdoors against federated IoT intrusion detection on CIC-IDS2017 and UNSW-NB15 under several partition settings. The present study makes a narrower empirical contribution about trigger-dependent defense rankings, detector calibration, and honest-client outcomes. Its measurements are in feature space on the original CIC-IDS2017 release. Packet-level traffic modifications, other datasets, and defense-aware attacks remain outside the measured conditions. [Pignati thesis](https://hdl.handle.net/10589/234683)
+
+The submission presents the measured benchmark and defensive audits, including the negative results. Guide approval of this scope and the final deadline remain open. [Scope review](https://github.com/Christy-Saji/Federated-IDS-Backdoor/issues/3)
