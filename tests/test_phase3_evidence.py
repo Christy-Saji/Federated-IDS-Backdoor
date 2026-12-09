@@ -65,3 +65,11 @@ class TestPhase3Evidence(unittest.TestCase):
         self.write_rows(rows)
         with self.assertRaisesRegex(ValueError, "one held-out evidence row"):
             review_detector(self.file)
+
+    def test_detector_rejects_duplicate_evidence_column(self):
+        header = ("seed,artifact_id,attack_auc,control_auc,poisoned_alerts,poisoned_client_rounds,"
+                  "honest_alerts,honest_client_rounds,clean_alerts,clean_client_rounds,attack_auc\n")
+        self.file.write_text(header + "3,fixture-3,0.40,0.50,50,80,4,120,5,200,0.85\n"
+                             "4,fixture-4,0.40,0.50,50,80,4,120,5,200,0.85\n", encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "each evidence column exactly once"):
+            review_detector(self.file)
